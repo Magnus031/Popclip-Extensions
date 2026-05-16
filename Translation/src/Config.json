@@ -47,6 +47,15 @@
       "type": "string",
       "defaultValue": "将以下内容翻译为{targetLang}。只输出译文，不要解释，不要重复原文。",
       "description": "The literal token {targetLang} is replaced with the field above. Remove the placeholder to fully override."
+    },
+    {
+      "identifier": "bubbleLimit",
+      "label": "Bubble vs Browser (chars)",
+      "type": "multiple",
+      "values": ["0", "20", "40", "60", "80", "120", "200"],
+      "valueLabels": ["0 · 永远弹浏览器", "20", "40 · 默认", "60", "80", "120", "200"],
+      "defaultValue": "40",
+      "description": "译文字符数 ≤ 此值时在 PopClip 气泡内联显示；超过则弹浏览器小页。中文一字算 1。"
     }
   ],
   "actions": [
@@ -54,8 +63,7 @@
       "title": "Translate",
       "icon": "symbol:character.bubble",
       "javascript file": "translate.js",
-      "requirements": ["text"],
-      "regex": "[A-Za-z]"
+      "requirements": ["text"]
     }
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "name": "Translate",
+  "identifier": "com.magnus.popclip-translate",
+  "description": "Translate selected text via custom LLM API (OpenAI-compatible).",
+  "popclipVersion": 4151,
+  "entitlements": ["network"],
+  "options": [
+    {
+      "identifier": "apiUrl",
+      "label": "API Endpoint URL",
+      "type": "string",
+      "defaultValue": "https://api.deepseek.com/chat/completions",
+      "description": "Any OpenAI-compatible /chat/completions endpoint (DeepSeek, OpenAI, Qwen, local Ollama, ...)."
+    },
+    {
+      "identifier": "apiKey",
+      "label": "API Key",
+      "type": "string",
+      "secure": true,
+      "description": "Stored securely in the macOS Keychain."
+    },
+    {
+      "identifier": "model",
+      "label": "Model Name",
+      "type": "string",
+      "defaultValue": "deepseek-chat"
+    },
+    {
+      "identifier": "maxTokens",
+      "label": "Max Output Tokens",
+      "type": "multiple",
+      "values": ["1000", "2000", "4000", "8000"],
+      "valueLabels": ["1000 · short sentence", "2000 · default (paragraph)", "4000 · long paragraph", "8000 · full page"],
+      "defaultValue": "2000",
+      "description": "Upper bound on response length. Bigger handles longer passages but uses more API quota."
+    },
+    {
+      "identifier": "targetLang",
+      "label": "Target Language",
+      "type": "string",
+      "defaultValue": "简体中文",
+      "description": "Substituted into {targetLang} in the system prompt below."
+    },
+    {
+      "identifier": "systemPrompt",
+      "label": "System Prompt",
+      "type": "string",
+      "defaultValue": "将以下内容翻译为{targetLang}。只输出译文，不要解释，不要重复原文。",
+      "description": "The literal token {targetLang} is replaced with the field above. Remove the placeholder to fully override."
+    },
+    {
+      "identifier": "bubbleLimit",
+      "label": "Bubble vs Browser (chars)",
+      "type": "multiple",
+      "values": ["0", "20", "40", "60", "80", "120", "200"],
+      "valueLabels": ["0 · 永远弹浏览器", "20", "40 · 默认", "60", "80", "120", "200"],
+      "defaultValue": "40",
+      "description": "译文字符数 ≤ 此值时在 PopClip 气泡内联显示；超过则弹浏览器小页。中文一字算 1。"
+    }
+  ],
+  "actions": [
+    {
+      "title": "Translate",
+      "icon": "symbol:character.bubble",
+      "javascript file": "translate.js",
+      "requirements": ["text"]
+    }
+  ]
+}

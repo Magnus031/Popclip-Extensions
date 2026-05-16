@@ -125,7 +125,7 @@ function SettingsPanel({ variant }) {
         {/* body: form */}
         <div style={{ padding: '6px 22px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
           <SPField label="API Endpoint URL">
-            <SPInput value="https://api.deepseek.com/v1/chat/completions" mono variant={variant} />
+            <SPInput value="https://api.deepseek.com/chat/completions" mono variant={variant} />
           </SPField>
 
           <SPField label="API Key" helper="Stored in macOS Keychain.">

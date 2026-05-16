@@ -9,7 +9,7 @@
       "identifier": "apiUrl",
       "label": "API Endpoint URL",
       "type": "string",
-      "defaultValue": "https://api.deepseek.com/v1/chat/completions",
+      "defaultValue": "https://api.deepseek.com/chat/completions",
       "description": "Any OpenAI-compatible /chat/completions endpoint (DeepSeek, OpenAI, Qwen, local Ollama, ...)."
     },
     {

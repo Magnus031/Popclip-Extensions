@@ -289,7 +289,7 @@ exports.actions = [{ code: translate }];
 | LLM 服务 | API URL |
 |---|---|
 | OpenAI | `https://api.openai.com/v1/chat/completions` |
-| DeepSeek | `https://api.deepseek.com/v1/chat/completions` |
+| DeepSeek | `https://api.deepseek.com/chat/completions` |
 | Qwen（阿里云） | `https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions` |
 | 本地 Ollama | `http://localhost:11434/v1/chat/completions` |
 | 自建代理 | `https://your-proxy.example.com/v1/chat/completions` |
@@ -336,7 +336,7 @@ exports.actions = [{ code: translate }];
 
 **DeepSeek（推荐，性价比高）：**
 ```
-API URL   : https://api.deepseek.com/v1/chat/completions
+API URL   : https://api.deepseek.com/chat/completions
 API Key   : sk-xxxxxxxxxxxxxxxxxxxx（在 platform.deepseek.com 获取）
 Model     : deepseek-chat
 ```

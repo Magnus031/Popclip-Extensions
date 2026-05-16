@@ -57,7 +57,7 @@ zip -r PopClipTranslate.popclipextz PopClipTranslate.popclipext
 
 只有 LLM 推理需要远端：
 - **常规路径**：用 DeepSeek / OpenAI / Qwen 的官方 API，配置好 URL + Key 即完事
-- **自建路径**（可选）：Linux 服务器跑 Ollama / vLLM，插件 `apiUrl` 指向你那台机器的 `:11434/v1/chat/completions`。此时需要保证 Mac 能通过公网或内网访问该端口（注意 firewall + TLS）
+- **自建路径**（可选）：Linux 服务器跑 Ollama / vLLM，插件 `apiUrl` 指向你那台机器的 `:11434/chat/completions`。此时需要保证 Mac 能通过公网或内网访问该端口（注意 firewall + TLS）
 
 ---
 
@@ -157,7 +157,7 @@ PopClip 的 `showText` 本身不允许富文本，所以**字体规范只对设�
 
 | identifier | label | type | secure | default |
 |---|---|---|---|---|
-| `apiUrl` | API Endpoint URL | string | — | `https://api.deepseek.com/v1/chat/completions` |
+| `apiUrl` | API Endpoint URL | string | — | `https://api.deepseek.com/chat/completions` |
 | `apiKey` | API Key | string | ✅ | （空） |
 | `model` | Model Name | string | — | `deepseek-chat` |
 | `targetLang` | Target Language | string | — | `简体中文` |
